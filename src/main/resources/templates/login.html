@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+ <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+ 
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<style>
+.card-style {
+    margin-top: 40px;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #e0e0e0;
+    background: #fff;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.12);
+    transition: all 0.3s ease;
+}
+
+.card-style:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.18);
+}
+
+.btn-custom:hover {
+    background: #40474e;
+}
+.btn-custom {
+    background: #212529;
+    color: white;
+    border: none;
+    transition: all 0.15s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn-custom:active {
+    transform: scale(0.98);
+    box-shadow:
+        inset 0 4px 8px rgba(0,0,0,0.4),
+        inset 0 -2px 4px rgba(255,255,255,0.1);
+        margin:2px;
+}
+</style>
+
+</head>
+<body>
+ 
+     <!-- header open -->
+      <div th:replace="~{fragments/header :: crm-header}"></div>
+     <!-- header closed -->
+    <!-- login open -->
+ <div class="container">
+ <div class="row justify-content-center">
+ 
+ <div class="col-12 col-sm-10 col-md-8  col-lg-5 mt-5">
+ <form action="loginForm" method="post" class="card-style mt-5 bg-white">
+ <h3 class="text-center mb-4 ">Login</h3>
+ <div th:if="${errorMsg}" class="mb-3 alert alert-danger" role="alert">
+ <span th:text="${errorMsg}"></span>
+ </div>
+ <div class="mb-3">
+ <label class="form-label">Email</label>
+ <input type="email" class="form-control" placeholder="Enter Email" name="email">
+ </div>
+ 
+  <div class="mb-3">
+ <label class="form-label">Password</label>
+ <input type="password" class="form-control" placeholder="Enter Password" name="password">
+ </div>
+  
+  <button type="submit" class="btn btn-custom w-100  bg-dark text-light mt-3">Login</button>
+  
+  <img class="social_login ms-4 mt-3" width="30" height="30" alt="no" src="https://t4.ftcdn.net/jpg/03/08/54/37/360_F_308543787_DmPo1IELtKY9hG8E8GlW8KHEsRC7JiDN.jpg">
+  <img class="social_login ms-3 mt-3" width="30" height="30" alt="no" src="https://i.pinimg.com/736x/34/1c/b1/341cb148d536e0a541b23f74eda4839f.jpg">
+ </form>
+ </div>
+ </div>
+ 
+ </div>
+     
+<!-- login close -->
+
+<div th:replace="~{fragments/footer :: crm-footer}"></div>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

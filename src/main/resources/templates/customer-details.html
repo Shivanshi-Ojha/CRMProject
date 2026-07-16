@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Details</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+
+</head>
+
+<body>
+<div th:replace="~{fragments/admin-sidebar :: frg-admin-sidebar}"></div>
+
+<div class="content p-1">
+
+<div class="card shadow ">
+
+<div class="card-header bg-info text-white text-center">
+<h3>Customer Details</h3>
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered">
+
+<tr>
+<th>ID</th>
+<td th:text="${customer.id}"></td>
+</tr>
+
+<tr>
+<th>Name</th>
+<td th:text="${customer.customerName}"></td>
+</tr>
+
+<tr>
+<th>Email</th>
+<td th:text="${customer.email}"></td>
+</tr>
+
+<tr>
+<th>Phone</th>
+<td th:text="${customer.phone}"></td>
+</tr>
+
+<tr>
+<th>Gender</th>
+<td th:text="${customer.gender}"></td>
+</tr>
+
+<tr>
+<th>Address</th>
+<td th:text="${customer.address}"></td>
+</tr>
+
+<tr>
+<th>City</th>
+<td th:text="${customer.city}"></td>
+</tr>
+
+<tr>
+<th>State</th>
+<td th:text="${customer.state}"></td>
+</tr>
+
+<tr>
+<th>Pincode</th>
+<td th:text="${customer.pincode}"></td>
+</tr>
+
+<tr>
+<th>Registration Date</th>
+<td th:text="${customer.registrationDate}"></td>
+</tr>
+
+<tr>
+<th>Status</th>
+<td th:text="${customer.status}"></td>
+</tr>
+
+</table>
+
+<a th:href="@{/customer-management}" class="btn btn-secondary">
+Back
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
